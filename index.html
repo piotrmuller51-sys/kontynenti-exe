@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>Kostki 3D - 6 Ścian</title>
+<title>Kostki 3D - Zdjęcia i Wideo</title>
 <style>
 html,body{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;background:#07080b;color:#f0f0f0;display:flex;flex-direction:column;align-items:center}
 body{padding:8px;overflow-x:hidden}
@@ -14,8 +14,8 @@ label{display:flex;justify-content:space-between;font-size:11px;margin-bottom:3p
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 .g5{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
 .g6{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
-.row{display:flex;gap:4px}
-button,.flbl{background:#21262d;color:#c9d1d9;border:1px solid #30363d;padding:6px 2px;border-radius:7px;cursor:pointer;font-size:11px;flex:1;text-align:center;display:block}
+.row{display:flex;gap:4px;flex-wrap:wrap}
+button,.flbl{background:#21262d;color:#c9d1d9;border:1px solid #30363d;padding:6px 2px;border-radius:7px;cursor:pointer;font-size:11px;flex:1;text-align:center;display:block;min-width:32px}
 button.act,.flbl.has{background:#45a29e;color:#0b0c10;font-weight:bold;border-color:#66fcf1}
 .cbtn{height:24px;border-radius:5px;border:2px solid transparent;cursor:pointer}
 .cbtn.act{border-color:#fff;transform:scale(1.08)}
@@ -24,7 +24,8 @@ input.hid{display:none}
 .vp{width:100%;max-width:480px;height:310px;background:radial-gradient(#131722,#050508);border-radius:12px;border:1px solid #30363d;perspective:900px;display:flex;justify-content:center;align-items:center;overflow:hidden;touch-action:none;position:relative}
 .sc{transform-style:preserve-3d;transform:scale(1) rotateX(-22deg) rotateY(32deg);position:relative;width:0;height:0}
 .c3d{width:54px;height:54px;position:absolute;left:-27px;top:-27px;transform-style:preserve-3d;transition:transform 0.3s ease}
-.f{position:absolute;width:54px;height:54px;border:1.5px solid rgba(255,255,255,0.25);background:rgba(255,255,255,0.04) center/cover;box-sizing:border-box}
+.f{position:absolute;width:54px;height:54px;border:1.5px solid rgba(255,255,255,0.25);background:rgba(255,255,255,0.04) center/cover;box-sizing:border-box;overflow:hidden}
+.f video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .f1{transform:translateZ(27px)}.f2{transform:rotateY(180deg) translateZ(27px)}
 .f3{transform:rotateY(90deg) translateZ(27px)}.f4{transform:rotateY(-90deg) translateZ(27px)}
 .f5{transform:rotateX(90deg) translateZ(27px)}.f6{transform:rotateX(-90deg) translateZ(27px)}
@@ -32,7 +33,7 @@ input.hid{display:none}
 .core{position:absolute;width:32px;height:32px;left:11px;top:11px;transform:rotateX(-90deg) translateZ(20px);pointer-events:none}
 .m-base .f6{background-color:var(--c);opacity:var(--b);box-shadow:0 0 24px 5px var(--c);border-color:#fff}
 .m-base .f1,.m-base .f2,.m-base .f3,.m-base .f4{box-shadow:inset 0 -13px 16px -5px var(--c)}
-.m-corn .f1::before,.m-corn .f1::after,.m-corn .f2::before,.m-corn .f2::after{content:'';position:absolute;width:5px;height:100%;opacity:var(--b);top:0}
+.m-corn .f1::before,.m-corn .f1::after,.m-corn .f2::before,.m-corn .f2::after{content:'';position:absolute;width:5px;height:100%;opacity:var(--b);top:0;z-index:2}
 .m-corn .f1::before{left:0;background:var(--c1);box-shadow:0 0 14px 2px var(--c1)}
 .m-corn .f1::after{right:0;background:var(--c2);box-shadow:0 0 14px 2px var(--c2)}
 .m-corn .f2::after{left:0;background:var(--c3);box-shadow:0 0 14px 2px var(--c3)}
@@ -78,17 +79,19 @@ input.hid{display:none}
 <button data-i="">Brak</button><button data-i="🦁">🦁</button><button data-i="🚗">🚗</button>
 <button data-i="⭐">⭐</button><button data-i="🚀">🚀</button><button class="act" data-i="💎">💎</button>
 </div></div>
-<div class="g"><label>7. Zdjęcia na 6 ścian (kliknij wybraną ścianę):</label>
+<div class="g"><label>7. Wybierz kostkę do edycji mediów:</label>
+<div class="row" id="cubeSel"></div></div>
+<div class="g"><label>8. Zdjęcie lub Film na 6 ścian (dla wybranej kostki):</label>
 <div class="g6">
-<label class="flbl" id="l1" for="f1">Przód</label><input class="hid" type="file" id="f1" accept="image/*">
-<label class="flbl" id="l2" for="f2">Tył</label><input class="hid" type="file" id="f2" accept="image/*">
-<label class="flbl" id="l3" for="f3">Prawa</label><input class="hid" type="file" id="f3" accept="image/*">
-<label class="flbl" id="l4" for="f4">Lewa</label><input class="hid" type="file" id="f4" accept="image/*">
-<label class="flbl" id="l5" for="f5">Góra</label><input class="hid" type="file" id="f5" accept="image/*">
-<label class="flbl" id="l6" for="f6">Dół</label><input class="hid" type="file" id="f6" accept="image/*">
+<label class="flbl" id="l1" for="f1">Przód</label><input class="hid" type="file" id="f1" accept="image/*,video/*">
+<label class="flbl" id="l2" for="f2">Tył</label><input class="hid" type="file" id="f2" accept="image/*,video/*">
+<label class="flbl" id="l3" for="f3">Prawa</label><input class="hid" type="file" id="f3" accept="image/*,video/*">
+<label class="flbl" id="l4" for="f4">Lewa</label><input class="hid" type="file" id="f4" accept="image/*,video/*">
+<label class="flbl" id="l5" for="f5">Góra</label><input class="hid" type="file" id="f5" accept="image/*,video/*">
+<label class="flbl" id="l6" for="f6">Dół</label><input class="hid" type="file" id="f6" accept="image/*,video/*">
 </div></div>
 <div class="g"><div class="row">
-<button id="ci">Wyczyść zdj.</button>
+<button id="ci">Wyczyść pliki</button>
 <button id="ac">+ Kostka</button><button id="rc">- Usuń</button>
 <button id="rb">Tęcza</button><button id="ar">Obrót</button>
 </div></div>
@@ -96,37 +99,50 @@ input.hid{display:none}
 <div class="vp" id="vp"><div class="sc" id="sc"></div></div>
 <script>
 const cols=Array.of('#ff0033','#ff6600','#ffcc00','#33ff00','#00ffcc','#0088ff','#6600ff','#ff00cc','#ffffff','#ff99aa','#88ff88','#88ccff');
-let mode='m-corn',lay='line',col='#0088ff',c0='#ff0033',c1='#00ffcc',c2='#ffcc00',c3='#ff00cc',actC=0,itm='💎',cnt=1,br=1,zm=1,rb=false,ar=false,rx=-22,ry=32,dr=false,sx=0,sy=0;
-let im1='',im2='',im3='',im4='',im5='',im6='';
+let mode='m-corn',lay='line',col='#0088ff',c0='#ff0033',c1='#00ffcc',c2='#ffcc00',c3='#ff00cc',actC=0,itm='💎',cnt=2,actCube=0,br=1,zm=1,rb=false,ar=false,rx=-22,ry=32,dr=false,sx=0,sy=0;
+const mediaMap=new Map();
 const sc=document.getElementById('sc'),vp=document.getElementById('vp'),cg=document.getElementById('cg');
 cols.forEach(function(c,i){
 const b=document.createElement('div');b.className='cbtn'+(i===5?' act':'');b.style.background=c;
 b.onclick=function(){rb=false;document.getElementById('rb').classList.remove('act');document.querySelectorAll('.cbtn').forEach(function(x){x.classList.remove('act');});b.classList.add('act');col=c;if(actC===0)c0=c;if(actC===1)c1=c;if(actC===2)c2=c;if(actC===3)c3=c;draw();};
 cg.appendChild(b);
 });
+function updCubeSel(){
+const box=document.getElementById('cubeSel');box.innerHTML='';
+if(actCube>=cnt)actCube=cnt-1;
+for(let i=0;i<cnt;i++){
+const b=document.createElement('button');b.textContent='Kostka '+(i+1);
+if(i===actCube)b.className='act';
+b.onclick=function(){actCube=i;updCubeSel();};
+box.appendChild(b);
+}
+for(let j=1;j<=6;j++){
+const lbl=document.getElementById('l'+j);
+if(mediaMap.has(actCube+'_'+j))lbl.classList.add('has');else lbl.classList.remove('has');
+}
+}
 document.querySelectorAll('#modes button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#modes button').forEach(function(x){x.classList.remove('act');});b.classList.add('act');mode=b.dataset.m;document.getElementById('cbox').style.display=(mode==='m-corn')?'block':'none';draw();};});
 document.querySelectorAll('#csel button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#csel button').forEach(function(x){x.classList.remove('act');});b.classList.add('act');actC=Number(b.dataset.ci);};});
 document.querySelectorAll('#lays button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#lays button').forEach(function(x){x.classList.remove('act');});b.classList.add('act');lay=b.dataset.l;draw();};});
 document.querySelectorAll('#itms button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#itms button').forEach(function(x){x.classList.remove('act');});b.classList.add('act');itm=b.dataset.i;draw();};});
-function bindImg(id,lid,n){
+function bindMedia(id,n){
 document.getElementById(id).onchange=function(e){
 const f=e.target.files.item(0);if(!f)return;
-const r=new FileReader();r.onload=function(v){
-if(n===1)im1=v.target.result;if(n===2)im2=v.target.result;if(n===3)im3=v.target.result;if(n===4)im4=v.target.result;if(n===5)im5=v.target.result;if(n===6)im6=v.target.result;
-document.getElementById(lid).classList.add('has');draw();
-};r.readAsDataURL(f);
+const url=URL.createObjectURL(f);
+const isVid=f.type.startsWith('video/');
+mediaMap.set(actCube+'_'+n,{url:url,vid:isVid});
+e.target.value='';updCubeSel();draw();
 };
 }
-bindImg('f1','l1',1);bindImg('f2','l2',2);bindImg('f3','l3',3);bindImg('f4','l4',4);bindImg('f5','l5',5);bindImg('f6','l6',6);
+bindMedia('f1',1);bindMedia('f2',2);bindMedia('f3',3);bindMedia('f4',4);bindMedia('f5',5);bindMedia('f6',6);
 document.getElementById('ci').onclick=function(){
-im1='';im2='';im3='';im4='';im5='';im6='';
-document.querySelectorAll('.flbl').forEach(function(x){x.classList.remove('has');});
-document.querySelectorAll('.hid').forEach(function(x){x.value='';});draw();
+for(let j=1;j<=6;j++)mediaMap.delete(actCube+'_'+j);
+updCubeSel();draw();
 };
 document.getElementById('zs').oninput=function(e){zm=Number(e.target.value)/100;document.getElementById('zv').textContent=e.target.value+'%';upd();};
 document.getElementById('bs').oninput=function(e){br=Number(e.target.value)/100;document.getElementById('bv').textContent=e.target.value+'%';document.querySelectorAll('.c3d').forEach(function(c){c.style.setProperty('--b',br);});};
-document.getElementById('ac').onclick=function(){if(cnt<9){cnt++;draw();}};
-document.getElementById('rc').onclick=function(){if(cnt>1){cnt--;draw();}};
+document.getElementById('ac').onclick=function(){if(cnt<9){cnt++;updCubeSel();draw();}};
+document.getElementById('rc').onclick=function(){if(cnt>1){cnt--;updCubeSel();draw();}};
 document.getElementById('rb').onclick=function(e){rb=!rb;e.target.classList.toggle('act');draw();};
 document.getElementById('ar').onclick=function(e){ar=!ar;e.target.classList.toggle('act');};
 function st(x,y){dr=true;sx=x;sy=y;}
@@ -159,15 +175,21 @@ const cr=document.createElement('div');cr.className='core';c.appendChild(cr);
 if(itm){const it=document.createElement('div');it.className='itm';it.textContent=itm;it.style.transform='rotateY('+(-ry)+'deg) rotateX('+(-rx)+'deg)';c.appendChild(it);}
 for(let j=1;j<=6;j++){
 const f=document.createElement('div');f.className='f f'+j;
-let u='';if(j===1)u=im1;if(j===2)u=im2;if(j===3)u=im3;if(j===4)u=im4;if(j===5)u=im5;if(j===6)u=im6;
-if(u)f.style.backgroundImage='linear-gradient(rgba(0,0,0,0.2),rgba(0,0,0,0.2)),url('+u+')';
+const m=mediaMap.get(i+'_'+j);
+if(m){
+if(m.vid){
+const v=document.createElement('video');v.src=m.url;v.autoplay=true;v.loop=true;v.muted=true;v.playsInline=true;f.appendChild(v);
+}else{
+f.style.backgroundImage='linear-gradient(rgba(0,0,0,0.2),rgba(0,0,0,0.2)),url('+m.url+')';
+}
+}
 c.appendChild(f);
 }
 sc.appendChild(c);
 }
 upd();
 }
-draw();loop();
+updCubeSel();draw();loop();
 </script>
 </body>
 </html>
