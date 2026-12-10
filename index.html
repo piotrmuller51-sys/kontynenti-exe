@@ -19,8 +19,8 @@ button,.flbl{background:#21262d;color:#c9d1d9;border:1px solid #30363d;padding:6
 button.act{background:#45a29e;color:#0b0c10;font-weight:bold;border-color:#66fcf1}
 .cbtn{height:24px;border-radius:5px;border:2px solid transparent;cursor:pointer}
 .cbtn.act{border-color:#fff;transform:scale(1.08)}
-input[type=range]{width:100%;accent-color:#45a29e;height:5px}
-input[type=file]{display:none}
+input.rng{width:100%;accent-color:#45a29e;height:5px}
+input.hid{display:none}
 .vp{width:100%;max-width:480px;height:320px;background:radial-gradient(#131722,#050508);border-radius:12px;border:1px solid #30363d;perspective:900px;display:flex;justify-content:center;align-items:center;overflow:hidden;touch-action:none;position:relative}
 .sc{transform-style:preserve-3d;transform:scale(1) rotateX(-22deg) rotateY(32deg);position:relative;width:0;height:0}
 .c3d{width:54px;height:54px;position:absolute;left:-27px;top:-27px;transform-style:preserve-3d;--b:1;transition:transform 0.35s ease}
@@ -30,23 +30,15 @@ input[type=file]{display:none}
 .f5{transform:rotateX(90deg) translateZ(27px)}.f6{transform:rotateX(-90deg) translateZ(27px)}
 .itm{position:absolute;width:54px;height:54px;display:flex;justify-content:center;align-items:center;font-size:24px;pointer-events:none}
 .core{position:absolute;width:32px;height:32px;left:11px;top:11px;transform:rotateX(-90deg) translateZ(20px);pointer-events:none}
-
-/* Tryb: Podstawa */
 .m-base .f6{background-color:var(--c);opacity:var(--b);box-shadow:0 0 calc(24px*var(--b)) calc(5px*var(--b)) var(--c);border-color:#fff}
 .m-base .f1,.m-base .f2,.m-base .f3,.m-base .f4{box-shadow:inset 0 calc(-13px*var(--b)) calc(16px*var(--b)) -5px var(--c)}
-
-/* Tryb: 4 Rogi (osobne kolory: --c1 LP, --c2 PP, --c3 LT, --c4 PT) */
 .m-corn .f1::before,.m-corn .f1::after,.m-corn .f2::before,.m-corn .f2::after{content:'';position:absolute;width:5px;height:100%;opacity:var(--b);top:0}
 .m-corn .f1::before{left:0;background:var(--c1);box-shadow:0 0 calc(14px*var(--b)) calc(2px*var(--b)) var(--c1)}
 .m-corn .f1::after{right:0;background:var(--c2);box-shadow:0 0 calc(14px*var(--b)) calc(2px*var(--b)) var(--c2)}
 .m-corn .f2::after{left:0;background:var(--c3);box-shadow:0 0 calc(14px*var(--b)) calc(2px*var(--b)) var(--c3)}
 .m-corn .f2::before{right:0;background:var(--c4);box-shadow:0 0 calc(14px*var(--b)) calc(2px*var(--b)) var(--c4)}
-
-/* Tryb: Przy podłodze */
 .m-floor .f6{box-shadow:0 0 calc(38px*var(--b)) calc(15px*var(--b)) var(--c);border-color:var(--c);background-color:rgba(255,255,255,calc(0.12*var(--b)))}
 .m-floor .f{border-color:var(--c)}
-
-/* Tryb: W środku przy podłodze */
 .m-in .core{background:var(--c);opacity:var(--b);border-radius:5px;box-shadow:0 0 calc(26px*var(--b)) calc(9px*var(--b)) var(--c)}
 .m-in .f6{box-shadow:inset 0 0 calc(15px*var(--b)) var(--c);border-color:rgba(255,255,255,0.4)}
 .m-in .f1,.m-in .f2,.m-in .f3,.m-in .f4{box-shadow:inset 0 calc(-10px*var(--b)) calc(15px*var(--b)) -7px var(--c)}
@@ -61,7 +53,6 @@ input[type=file]{display:none}
 <button data-m="m-floor">Przy podłodze</button>
 <button data-m="m-in">W środku przy podłodze</button>
 </div></div>
-
 <div class="g" id="cornerBox"><label>Wybierz róg do pokolorowania:</label>
 <div class="g4" id="cSel">
 <button class="act" data-ci="0">Róg 1 (LP)</button>
@@ -69,14 +60,11 @@ input[type=file]{display:none}
 <button data-ci="2">Róg 3 (LT)</button>
 <button data-ci="3">Róg 4 (PT)</button>
 </div></div>
-
 <div class="g"><label>2. Kolor (aktywnego rogu lub całości):</label><div class="g6" id="cg"></div></div>
-
 <div class="g2 g">
-<div><label><span>3. Przybliżenie:</span><span id="zv">100%</span></label><input type="range" id="zs" min="50" max="280" value="100"></div>
-<div><label><span>4. Jasność LED:</span><span id="bv">100%</span></label><input type="range" id="bs" min="15" max="100" value="100"></div>
+<div><label><span>3. Przybliżenie:</span><span id="zv">100%</span></label><input class="rng" type="range" id="zs" min="50" max="280" value="100"></div>
+<div><label><span>4. Jasność LED:</span><span id="bv">100%</span></label><input class="rng" type="range" id="bs" min="15" max="100" value="100"></div>
 </div>
-
 <div class="g"><label>5. Układ kostek:</label>
 <div class="g5" id="lays">
 <button class="act" data-l="line">Linia</button>
@@ -85,84 +73,64 @@ input[type=file]{display:none}
 <button data-l="grid">Kwadrat</button>
 <button data-l="circle">Okrąg</button>
 </div></div>
-
 <div class="g"><label>6. Przedmiot w środku:</label>
 <div class="g6" id="itms">
 <button data-i="">Brak</button><button data-i="🦁">🦁</button><button data-i="🚗">🚗</button>
 <button data-i="⭐">⭐</button><button data-i="🚀">🚀</button><button class="act" data-i="💎">💎</button>
 </div></div>
-
 <div class="g"><label>7. Zdjęcie i opcje:</label>
 <div class="row">
-<label class="flbl" for="fi">Zdjęcie</label><input type="file" id="fi" accept="image/*">
+<label class="flbl" for="fi">Zdjęcie</label><input class="hid" type="file" id="fi" accept="image/*">
 <button id="ci" style="display:none">Usuń</button>
 <button id="ac">+ Kostka</button><button id="rc">- Usuń</button>
 <button id="rb">Tęcza</button><button id="ar">Obrót</button>
 </div></div>
 </div>
-
 <div class="vp" id="vp"><div class="sc" id="sc"></div></div>
-
 <script>
-const cols=['#ff0033','#ff6600','#ffcc00','#33ff00','#00ffcc','#0088ff','#6600ff','#ff00cc','#ffffff','#ff99aa','#88ff88','#88ccff'];
-let mode='m-corn',lay='line',col=cols[5],cCols=['#ff0033','#00ffcc','#ffcc00','#ff00cc'],actC=0;
+const cols=Array.of('#ff0033','#ff6600','#ffcc00','#33ff00','#00ffcc','#0088ff','#6600ff','#ff00cc','#ffffff','#ff99aa','#88ff88','#88ccff');
+let mode='m-corn',lay='line',col='#0088ff',c0='#ff0033',c1='#00ffcc',c2='#ffcc00',c3='#ff00cc',actC=0;
 let itm='💎',img='',cnt=1,br=1,zm=1,rb=false,ar=false,rx=-22,ry=32,dr=false,sx=0,sy=0,pDist=0;
 const sc=document.getElementById('sc'),vp=document.getElementById('vp'),cg=document.getElementById('cg');
-
 cols.forEach((c,i)=>{
 const b=document.createElement('div');b.className='cbtn'+(i===5?' act':'');b.style.background=c;
 b.onclick=()=>{
 rb=false;document.getElementById('rb').classList.remove('act');
 document.querySelectorAll('.cbtn').forEach(x=>x.classList.remove('act'));b.classList.add('act');
-col=c; cCols[actC]=c; draw();
+col=c;if(actC===0)c0=c;if(actC===1)c1=c;if(actC===2)c2=c;if(actC===3)c3=c;draw();
 };
 cg.appendChild(b);
 });
-
 document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{
 document.querySelectorAll('#modes button').forEach(x=>x.classList.remove('act'));b.classList.add('act');
-mode=b.dataset.m;
-document.getElementById('cornerBox').style.display=(mode==='m-corn')?'block':'none';
-draw();
+mode=b.dataset.m;document.getElementById('cornerBox').style.display=(mode==='m-corn')?'block':'none';draw();
 });
-
 document.querySelectorAll('#cSel button').forEach(b=>b.onclick=()=>{
-document.querySelectorAll('#cSel button').forEach(x=>x.classList.remove('act'));b.classList.add('act');
-actC=parseInt(b.dataset.ci);
+document.querySelectorAll('#cSel button').forEach(x=>x.classList.remove('act'));b.classList.add('act');actC=Number(b.dataset.ci);
 });
-
 document.querySelectorAll('#lays button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#lays button').forEach(x=>x.classList.remove('act'));b.classList.add('act');lay=b.dataset.l;draw();});
 document.querySelectorAll('#itms button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#itms button').forEach(x=>x.classList.remove('act'));b.classList.add('act');itm=b.dataset.i;draw();});
-
 document.getElementById('fi').onchange=e=>{const f=e.target.files.item(0);if(!f)return;const r=new FileReader();r.onload=v=>{img=v.target.result;document.getElementById('ci').style.display='inline-block';draw();};r.readAsDataURL(f);};
 document.getElementById('ci').onclick=()=>{img='';document.getElementById('fi').value='';document.getElementById('ci').style.display='none';draw();};
-
 document.getElementById('zs').oninput=e=>{zm=e.target.value/100;document.getElementById('zv').textContent=e.target.value+'%';upd();};
 document.getElementById('bs').oninput=e=>{br=e.target.value/100;document.getElementById('bv').textContent=e.target.value+'%';document.querySelectorAll('.c3d').forEach(c=>c.style.setProperty('--b',br));};
 document.getElementById('ac').onclick=()=>{if(cnt<9){cnt++;draw();}};
 document.getElementById('rc').onclick=()=>{if(cnt>1){cnt--;draw();}};
 document.getElementById('rb').onclick=e=>{rb=!rb;e.target.classList.toggle('act');draw();};
 document.getElementById('ar').onclick=e=>{ar=!ar;e.target.classList.toggle('act');};
-
 const st=(x,y)=>{dr=true;sx=x;sy=y;},mv=(x,y)=>{if(!dr)return;ry+=(x-sx)*0.6;rx=Math.max(-85,Math.min(85,rx-(y-sy)*0.6));sx=x;sy=y;upd();};
 vp.ontouchstart=e=>{
-if(e.touches.length===2){dr=false;pDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);}
-else if(e.touches.length===1){st(e.touches[0].clientX,e.touches[0].clientY);}
+if(e.touches.length===2){dr=false;const t0=e.touches.item(0),t1=e.touches.item(1);pDist=Math.hypot(t0.clientX-t1.clientX,t0.clientY-t1.clientY);}
+else if(e.touches.length===1){const t0=e.touches.item(0);st(t0.clientX,t0.clientY);}
 };
 vp.ontouchmove=e=>{
-if(e.touches.length===2){
-const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
-zm=Math.max(0.5,Math.min(2.8,zm*(d/pDist)));pDist=d;
-document.getElementById('zs').value=Math.round(zm*100);document.getElementById('zv').textContent=Math.round(zm*100)+'%';upd();
-}else if(e.touches.length===1){mv(e.touches[0].clientX,e.touches[0].clientY);}
+if(e.touches.length===2){const t0=e.touches.item(0),t1=e.touches.item(1);const d=Math.hypot(t0.clientX-t1.clientX,t0.clientY-t1.clientY);zm=Math.max(0.5,Math.min(2.8,zm*(d/pDist)));pDist=d;document.getElementById('zs').value=Math.round(zm*100);document.getElementById('zv').textContent=Math.round(zm*100)+'%';upd();}
+else if(e.touches.length===1){const t0=e.touches.item(0);mv(t0.clientX,t0.clientY);}
 };
 vp.ontouchend=()=>dr=false;
 vp.onmousedown=e=>st(e.clientX,e.clientY);window.onmousemove=e=>mv(e.clientX,e.clientY);window.onmouseup=()=>dr=false;
 vp.onwheel=e=>{e.preventDefault();zm=Math.max(0.5,Math.min(2.8,zm-(e.deltaY0.001)));document.getElementById('zs').value=Math.round(zm100);document.getElementById('zv').textContent=Math.round(zm*100)+'%';upd();};
-function upd(){
-sc.style.transform=scale(${zm}) rotateX(${rx}deg) rotateY(${ry}deg);
-document.querySelectorAll('.itm').forEach(el=>el.style.transform=rotateY(${-ry}deg) rotateX(${-rx}deg));
-}
+function upd(){sc.style.transform=scale(${zm}) rotateX(${rx}deg) rotateY(${ry}deg);document.querySelectorAll('.itm').forEach(el=>el.style.transform=rotateY(${-ry}deg) rotateX(${-rx}deg));}
 function loop(){if(ar&&!dr){ry+=0.6;upd();}requestAnimationFrame(loop);}
 function getPos(i){
 const s=66;
@@ -176,14 +144,12 @@ function draw(){
 sc.innerHTML='';
 for(let i=0;i<cnt;i++){
 const c=document.createElement('div');c.className=c3d ${mode};
-const baseC=rb?cols[i%12]:col;
-c.style.setProperty('--c',baseC);
-c.style.setProperty('--c1',rb?cols[i%12]:cCols[0]);
-c.style.setProperty('--c2',rb?cols[(i+3)%12]:cCols[1]);
-c.style.setProperty('--c3',rb?cols[(i+6)%12]:cCols[2]);
-c.style.setProperty('--c4',rb?cols[(i+9)%12]:cCols[3]);
-c.style.setProperty('--b',br);
-c.style.transform=getPos(i);
+c.style.setProperty('--c',rb?cols.at(i%12):col);
+c.style.setProperty('--c1',rb?cols.at(i%12):c0);
+c.style.setProperty('--c2',rb?cols.at((i+3)%12):c1);
+c.style.setProperty('--c3',rb?cols.at((i+6)%12):c2);
+c.style.setProperty('--c4',rb?cols.at((i+9)%12):c3);
+c.style.setProperty('--b',br);c.style.transform=getPos(i);
 const cr=document.createElement('div');cr.className='core';c.appendChild(cr);
 if(itm){const it=document.createElement('div');it.className='itm';it.textContent=itm;it.style.transform=rotateY(${-ry}deg) rotateX(${-rx}deg);c.appendChild(it);}
 for(let j=1;j<=6;j++){const f=document.createElement('div');f.className=f f${j};if(img&&j!==6)f.style.backgroundImage=linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2)),url(${img});c.appendChild(f);}
