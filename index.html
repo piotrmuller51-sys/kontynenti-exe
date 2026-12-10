@@ -3,40 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>Kostki LED 3D</title>
+<title>Kostki LED 3D - Układy</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
-body{background:#07080b;color:#f0f0f0;display:flex;flex-direction:column;align-items:center;padding:10px}
-.panel{background:#161b22;padding:10px;border-radius:12px;width:100%;max-width:480px;margin-bottom:10px;border:1px solid #30363d}
+body{background:#07080b;color:#f0f0f0;display:flex;flex-direction:column;align-items:center;padding:10px;overflow-x:hidden}
+.panel{background:#161b22;padding:10px;border-radius:12px;width:100%;max-width:480px;margin-bottom:10px;border:1px solid #30363d;z-index:10}
 .g{margin-bottom:8px}
-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;color:#8b949e;font-weight:bold}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-.g6{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
-.row{display:flex;gap:5px}
-button,.flbl{background:#21262d;color:#c9d1d9;border:1px solid #30363d;padding:7px 4px;border-radius:8px;cursor:pointer;font-size:12px;flex:1;text-align:center}
+label{display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;color:#8b949e;font-weight:bold}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.g6{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.row{display:flex;gap:4px}
+button,.flbl{background:#21262d;color:#c9d1d9;border:1px solid #30363d;padding:6px 3px;border-radius:7px;cursor:pointer;font-size:11px;flex:1;text-align:center}
 button.act{background:#45a29e;color:#0b0c10;font-weight:bold;border-color:#66fcf1}
-.cbtn{height:26px;border-radius:6px;border:2px solid transparent;cursor:pointer}
+.cbtn{height:24px;border-radius:5px;border:2px solid transparent;cursor:pointer}
 .cbtn.act{border-color:#fff;transform:scale(1.08)}
 input[type=range]{width:100%;accent-color:#45a29e}
 input[type=file]{display:none}
-.vp{width:100%;max-width:480px;height:290px;background:radial-gradient(#131722,#050508);border-radius:12px;border:1px solid #30363d;perspective:800px;display:flex;justify-content:center;align-items:center;overflow:hidden;touch-action:none;position:relative}
-.sc{transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(32deg);display:flex;gap:34px;flex-wrap:wrap;justify-content:center;max-width:340px}
-.c3d{width:58px;height:58px;position:relative;transform-style:preserve-3d;--b:1}
-.f{position:absolute;width:58px;height:58px;border:1.5px solid rgba(255,255,255,0.25);background:rgba(255,255,255,0.04) center/cover}
-.f1{transform:translateZ(29px)}.f2{transform:rotateY(180deg) translateZ(29px)}
-.f3{transform:rotateY(90deg) translateZ(29px)}.f4{transform:rotateY(-90deg) translateZ(29px)}
-.f5{transform:rotateX(90deg) translateZ(29px)}.f6{transform:rotateX(-90deg) translateZ(29px)}
-.itm{position:absolute;width:58px;height:58px;display:flex;justify-content:center;align-items:center;font-size:26px;pointer-events:none}
-.core{position:absolute;width:34px;height:34px;left:12px;top:12px;transform:rotateX(-90deg) translateZ(21px);pointer-events:none}
-.m-base .f6{background-color:var(--c);opacity:var(--b);box-shadow:0 0 calc(25px*var(--b)) calc(6px*var(--b)) var(--c);border-color:#fff}
-.m-base .f1,.m-base .f2,.m-base .f3,.m-base .f4{box-shadow:inset 0 calc(-14px*var(--b)) calc(18px*var(--b)) -6px var(--c)}
-.m-corn .f1::before,.m-corn .f1::after,.m-corn .f2::before,.m-corn .f2::after{content:'';position:absolute;width:5px;height:100%;background:var(--c);opacity:var(--b);box-shadow:0 0 calc(14px*var(--b)) calc(2px*var(--b)) var(--c);top:0}
+.vp{width:100%;max-width:480px;height:310px;background:radial-gradient(#131722,#050508);border-radius:12px;border:1px solid #30363d;perspective:900px;display:flex;justify-content:center;align-items:center;overflow:hidden;touch-action:none;position:relative}
+.sc{transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(32deg);position:relative;width:0;height:0}
+.c3d{width:50px;height:50px;position:absolute;left:-25px;top:-25px;transform-style:preserve-3d;--b:1;transition:transform 0.35s ease}
+.f{position:absolute;width:50px;height:50px;border:1.5px solid rgba(255,255,255,0.25);background:rgba(255,255,255,0.04) center/cover}
+.f1{transform:translateZ(25px)}.f2{transform:rotateY(180deg) translateZ(25px)}
+.f3{transform:rotateY(90deg) translateZ(25px)}.f4{transform:rotateY(-90deg) translateZ(25px)}
+.f5{transform:rotateX(90deg) translateZ(25px)}.f6{transform:rotateX(-90deg) translateZ(25px)}
+.itm{position:absolute;width:50px;height:50px;display:flex;justify-content:center;align-items:center;font-size:22px;pointer-events:none}
+.core{position:absolute;width:30px;height:30px;left:10px;top:10px;transform:rotateX(-90deg) translateZ(18px);pointer-events:none}
+.m-base .f6{background-color:var(--c);opacity:var(--b);box-shadow:0 0 calc(22px*var(--b)) calc(5px*var(--b)) var(--c);border-color:#fff}
+.m-base .f1,.m-base .f2,.m-base .f3,.m-base .f4{box-shadow:inset 0 calc(-12px*var(--b)) calc(15px*var(--b)) -5px var(--c)}
+.m-corn .f1::before,.m-corn .f1::after,.m-corn .f2::before,.m-corn .f2::after{content:'';position:absolute;width:4px;height:100%;background:var(--c);opacity:var(--b);box-shadow:0 0 calc(12px*var(--b)) calc(2px*var(--b)) var(--c);top:0}
 .m-corn .f1::before,.m-corn .f2::before{left:0}.m-corn .f1::after,.m-corn .f2::after{right:0}
-.m-floor .f6{box-shadow:0 0 calc(40px*var(--b)) calc(16px*var(--b)) var(--c);border-color:var(--c);background-color:rgba(255,255,255,calc(0.12*var(--b)))}
+.m-floor .f6{box-shadow:0 0 calc(35px*var(--b)) calc(14px*var(--b)) var(--c);border-color:var(--c);background-color:rgba(255,255,255,calc(0.12*var(--b)))}
 .m-floor .f{border-color:var(--c)}
-.m-in .core{background:var(--c);opacity:var(--b);border-radius:6px;box-shadow:0 0 calc(28px*var(--b)) calc(10px*var(--b)) var(--c)}
-.m-in .f6{box-shadow:inset 0 0 calc(15px*var(--b)) var(--c);border-color:rgba(255,255,255,0.4)}
-.m-in .f1,.m-in .f2,.m-in .f3,.m-in .f4{box-shadow:inset 0 calc(-10px*var(--b)) calc(16px*var(--b)) -8px var(--c)}
+.m-in .core{background:var(--c);opacity:var(--b);border-radius:5px;box-shadow:0 0 calc(24px*var(--b)) calc(8px*var(--b)) var(--c)}
+.m-in .f6{box-shadow:inset 0 0 calc(14px*var(--b)) var(--c);border-color:rgba(255,255,255,0.4)}
+.m-in .f1,.m-in .f2,.m-in .f3,.m-in .f4{box-shadow:inset 0 calc(-9px*var(--b)) calc(14px*var(--b)) -7px var(--c)}
 </style>
 </head>
 <body>
@@ -48,15 +49,23 @@ input[type=file]{display:none}
 <button data-m="m-floor">Przy podłodze</button>
 <button data-m="m-in">W środku przy podłodze</button>
 </div></div>
-<div class="g"><label><span>2. Jasność świateł:</span><span id="bv">100%</span></label>
+<div class="g"><label>2. Układ przestrzenny kostek:</label>
+<div class="g5" id="lays">
+<button class="act" data-l="line">Linia</button>
+<button data-l="corner">Narożnik L</button>
+<button data-l="tower">Wieża</button>
+<button data-l="grid">Kwadrat</button>
+<button data-l="circle">Okrąg</button>
+</div></div>
+<div class="g"><label><span>3. Jasność świateł:</span><span id="bv">100%</span></label>
 <input type="range" id="bs" min="15" max="100" value="100"></div>
-<div class="g"><label>3. Kolor diod:</label><div class="g6" id="cg"></div></div>
-<div class="g"><label>4. Przedmiot w środku:</label>
+<div class="g"><label>4. Kolor diod:</label><div class="g6" id="cg"></div></div>
+<div class="g"><label>5. Przedmiot w środku:</label>
 <div class="g6" id="itms">
 <button class="act" data-i="">Brak</button><button data-i="🦁">🦁</button><button data-i="🚗">🚗</button>
 <button data-i="⭐">⭐</button><button data-i="🚀">🚀</button><button data-i="💎">💎</button>
 </div></div>
-<div class="g"><label>5. Obrazek i układ:</label>
+<div class="g"><label>6. Zdjęcie i opcje:</label>
 <div class="row">
 <label class="flbl" for="fi">Zdjęcie</label><input type="file" id="fi" accept="image/*">
 <button id="ci" style="display:none">Usuń</button>
@@ -67,7 +76,7 @@ input[type=file]{display:none}
 <div class="vp" id="vp"><div class="sc" id="sc"></div></div>
 <script>
 const cols=['#ff0033','#ff6600','#ffcc00','#33ff00','#00ffcc','#0088ff','#6600ff','#ff00cc','#ffffff','#ff99aa','#88ff88','#88ccff'];
-let mode='m-base',col=cols.at(0),itm='',img='',cnt=4,br=1,rb=false,ar=false,rx=-22,ry=32,dr=false,sx=0,sy=0;
+let mode='m-base',lay='line',col=cols.at(0),itm='',img='',cnt=5,br=1,rb=false,ar=false,rx=-22,ry=32,dr=false,sx=0,sy=0;
 const sc=document.getElementById('sc'),vp=document.getElementById('vp'),cg=document.getElementById('cg');
 cols.forEach((c,i)=>{
 const b=document.createElement('div');b.className='cbtn'+(i===0?' act':'');b.style.background=c;
@@ -75,6 +84,7 @@ b.onclick=()=>{rb=false;document.getElementById('rb').classList.remove('act');do
 cg.appendChild(b);
 });
 document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#modes button').forEach(x=>x.classList.remove('act'));b.classList.add('act');mode=b.dataset.m;draw();});
+document.querySelectorAll('#lays button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#lays button').forEach(x=>x.classList.remove('act'));b.classList.add('act');lay=b.dataset.l;draw();});
 document.querySelectorAll('#itms button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#itms button').forEach(x=>x.classList.remove('act'));b.classList.add('act');itm=b.dataset.i;draw();});
 document.getElementById('fi').onchange=e=>{const f=e.target.files.item(0);if(!f)return;const r=new FileReader();r.onload=v=>{img=v.target.result;document.getElementById('ci').style.display='inline-block';draw();};r.readAsDataURL(f);};
 document.getElementById('ci').onclick=()=>{img='';document.getElementById('fi').value='';document.getElementById('ci').style.display='none';draw();};
@@ -90,10 +100,18 @@ vp.ontouchend=()=>dr=false;
 vp.onmousedown=e=>st(e.clientX,e.clientY);window.onmousemove=e=>mv(e.clientX,e.clientY);window.onmouseup=()=>dr=false;
 function upd(){sc.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;document.querySelectorAll('.itm').forEach(el=>el.style.transform=`rotateY(${-ry}deg) rotateX(${-rx}deg)`);}
 function loop(){if(ar&&!dr){ry+=0.6;upd();}requestAnimationFrame(loop);}
+function getPos(i){
+const s=64;
+if(lay==='line')return`translate3d(${(i-(cnt-1)/2)*s}px,0,0)`;
+if(lay==='tower')return`translate3d(0,${((cnt-1)/2-i)*52}px,0)`;
+if(lay==='corner'){const h=Math.floor(cnt/2);return i<=h?`translate3d(${(i-h/2)*s}px,0,${-h*s/2}px)`:`translate3d(${(h/2)*s}px,0,${(i-h-h/2)*s}px)`;}
+if(lay==='grid'){const c=Math.ceil(Math.sqrt(cnt)),r=Math.floor(i/c),cl=i%c;return`translate3d(${(cl-(c-1)/2)*s}px,0,${(r-(c-1)/2)*s}px)`;}
+if(lay==='circle'){const a=(i/cnt)*Math.PI*2,rad=cnt>1?75:0;return`translate3d(${Math.cos(a)*rad}px,0,${Math.sin(a)*rad}px)`;}
+}
 function draw(){
 sc.innerHTML='';
 for(let i=0;i<cnt;i++){
-const c=document.createElement('div');c.className=`c3d ${mode}`;c.style.setProperty('--c',rb?cols.at(i%12):col);c.style.setProperty('--b',br);
+const c=document.createElement('div');c.className=`c3d ${mode}`;c.style.setProperty('--c',rb?cols.at(i%12):col);c.style.setProperty('--b',br);c.style.transform=getPos(i);
 const cr=document.createElement('div');cr.className='core';c.appendChild(cr);
 if(itm){const it=document.createElement('div');it.className='itm';it.textContent=itm;it.style.transform=`rotateY(${-ry}deg) rotateX(${-rx}deg)`;c.appendChild(it);}
 for(let j=1;j<=6;j++){const f=document.createElement('div');f.className=`f f${j}`;if(img&&j!==6)f.style.backgroundImage=`linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2)),url(${img})`;c.appendChild(f);}
