@@ -100,7 +100,7 @@ input.hid{display:none}
 <div class="vp" id="vp"><div class="sc" id="sc"></div></div>
 <script>
 const cols=Array.of('#ff0033','#ff6600','#ffcc00','#33ff00','#00ffcc','#0088ff','#6600ff','#ff00cc','#ffffff','#ff99aa','#88ff88','#88ccff');
-let mode='m-corn',lay='line',col='#0088ff',c0='#ff0033',c1='#00ffcc',c2='#ffcc00',c3='#ff00cc',actC=0,itm='💎',cnt=2,actCube=0,br=1,zm=1,rb=false,ar=false,isPlaying=true,rx=-22,ry=32,dr=false,sx=0,sy=0;
+let mode='m-corn',lay='line',col='#0088ff',c0='#ff0033',c1='#00ffcc',c2='#ffcc00',c3='#ff00cc',actC=0,itm='💎',cnt=2,actCube=0,br=1,zm=1,rb=false,ar=false,isPlaying=false,rx=-22,ry=32,dr=false,sx=0,sy=0;
 const mediaMap=new Map();
 const sc=document.getElementById('sc'),vp=document.getElementById('vp'),cg=document.getElementById('cg');
 cols.forEach(function(c,i){
@@ -132,8 +132,8 @@ const f=e.target.files.item(0);if(!f)return;
 const url=URL.createObjectURL(f);
 const isVid=f.type.startsWith('video/')||f.name.toLowerCase().endsWith('.mp4')||f.name.toLowerCase().endsWith('.webm');
 mediaMap.set(actCube+'_'+n,{url:url,vid:isVid});
-isPlaying=true;
-const pb=document.getElementById('playBtn');pb.textContent='⏸ Pauza';pb.classList.add('act');
+isPlaying=false;
+const pb=document.getElementById('playBtn');pb.textContent='▶ Włącz film';pb.classList.remove('act');
 e.target.value='';updCubeSel();draw();
 };
 }
@@ -142,7 +142,9 @@ document.getElementById('playBtn').onclick=function(e){
 isPlaying=!isPlaying;
 e.target.textContent=isPlaying?'⏸ Pauza':'▶ Włącz film';
 e.target.classList.toggle('act',isPlaying);
-document.querySelectorAll('.f video').forEach(function(v){if(isPlaying)v.play();else v.pause();});
+document.querySelectorAll('.f video').forEach(function(v){
+if(isPlaying){v.muted=true;v.play();}else{v.pause();}
+});
 };
 document.getElementById('ci').onclick=function(){
 for(let j=1;j<=6;j++)mediaMap.delete(actCube+'_'+j);
@@ -187,11 +189,11 @@ const f=document.createElement('div');f.className='f f'+j;
 const m=mediaMap.get(i+'_'+j);
 if(m){
 if(m.vid){
-const v=document.createElement('video');v.src=m.url;v.loop=true;v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');
+const v=document.createElement('video');v.src=m.url;v.loop=true;v.muted=true;v.playsInline=true;v.style.opacity='0.75';
 f.appendChild(v);
-if(isPlaying)v.play().catch(function(){});
+if(isPlaying)v.play();
 }else{
-const im=document.createElement('img');im.src=m.url;f.appendChild(im);
+const im=document.createElement('img');im.src=m.url;im.style.opacity='0.75';f.appendChild(im);
 }
 }
 c.appendChild(f);
@@ -200,6 +202,8 @@ sc.appendChild(c);
 }
 upd();
 }
+document.getElementById('playBtn').textContent='▶ Włącz film';
+document.getElementById('playBtn').classList.remove('act');
 updCubeSel();draw();loop();
 </script>
 </body>
