@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>Kostki 3D - Zdjęcia i Wideo</title>
+<title>Kostki 3D - Filmy i GIFy</title>
 <style>
 html,body{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;background:#07080b;color:#f0f0f0;display:flex;flex-direction:column;align-items:center}
 body{padding:8px;overflow-x:hidden}
@@ -25,7 +25,7 @@ input.hid{display:none}
 .sc{transform-style:preserve-3d;transform:scale(1) rotateX(-22deg) rotateY(32deg);position:relative;width:0;height:0}
 .c3d{width:54px;height:54px;position:absolute;left:-27px;top:-27px;transform-style:preserve-3d;transition:transform 0.3s ease}
 .f{position:absolute;width:54px;height:54px;border:1.5px solid rgba(255,255,255,0.25);background:rgba(255,255,255,0.04) center/cover;box-sizing:border-box;overflow:hidden}
-.f video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.f video,.f img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .f1{transform:translateZ(27px)}.f2{transform:rotateY(180deg) translateZ(27px)}
 .f3{transform:rotateY(90deg) translateZ(27px)}.f4{transform:rotateY(-90deg) translateZ(27px)}
 .f5{transform:rotateX(90deg) translateZ(27px)}.f6{transform:rotateX(-90deg) translateZ(27px)}
@@ -81,7 +81,7 @@ input.hid{display:none}
 </div></div>
 <div class="g"><label>7. Wybierz kostkę do edycji mediów:</label>
 <div class="row" id="cubeSel"></div></div>
-<div class="g"><label>8. Zdjęcie lub Film na 6 ścian (dla wybranej kostki):</label>
+<div class="g"><label>8. Zdjęcie, GIF lub Film na 6 ścian:</label>
 <div class="g6">
 <label class="flbl" id="l1" for="f1">Przód</label><input class="hid" type="file" id="f1" accept="image/*,video/*">
 <label class="flbl" id="l2" for="f2">Tył</label><input class="hid" type="file" id="f2" accept="image/*,video/*">
@@ -91,7 +91,8 @@ input.hid{display:none}
 <label class="flbl" id="l6" for="f6">Dół</label><input class="hid" type="file" id="f6" accept="image/*,video/*">
 </div></div>
 <div class="g"><div class="row">
-<button id="ci">Wyczyść pliki</button>
+<button id="playBtn" class="act">▶ Włącz film</button>
+<button id="ci">Wyczyść</button>
 <button id="ac">+ Kostka</button><button id="rc">- Usuń</button>
 <button id="rb">Tęcza</button><button id="ar">Obrót</button>
 </div></div>
@@ -99,7 +100,7 @@ input.hid{display:none}
 <div class="vp" id="vp"><div class="sc" id="sc"></div></div>
 <script>
 const cols=Array.of('#ff0033','#ff6600','#ffcc00','#33ff00','#00ffcc','#0088ff','#6600ff','#ff00cc','#ffffff','#ff99aa','#88ff88','#88ccff');
-let mode='m-corn',lay='line',col='#0088ff',c0='#ff0033',c1='#00ffcc',c2='#ffcc00',c3='#ff00cc',actC=0,itm='💎',cnt=2,actCube=0,br=1,zm=1,rb=false,ar=false,rx=-22,ry=32,dr=false,sx=0,sy=0;
+let mode='m-corn',lay='line',col='#0088ff',c0='#ff0033',c1='#00ffcc',c2='#ffcc00',c3='#ff00cc',actC=0,itm='💎',cnt=2,actCube=0,br=1,zm=1,rb=false,ar=false,isPlaying=true,rx=-22,ry=32,dr=false,sx=0,sy=0;
 const mediaMap=new Map();
 const sc=document.getElementById('sc'),vp=document.getElementById('vp'),cg=document.getElementById('cg');
 cols.forEach(function(c,i){
@@ -129,12 +130,20 @@ function bindMedia(id,n){
 document.getElementById(id).onchange=function(e){
 const f=e.target.files.item(0);if(!f)return;
 const url=URL.createObjectURL(f);
-const isVid=f.type.startsWith('video/');
+const isVid=f.type.startsWith('video/')||f.name.toLowerCase().endsWith('.mp4')||f.name.toLowerCase().endsWith('.webm');
 mediaMap.set(actCube+'_'+n,{url:url,vid:isVid});
+isPlaying=true;
+const pb=document.getElementById('playBtn');pb.textContent='⏸ Pauza';pb.classList.add('act');
 e.target.value='';updCubeSel();draw();
 };
 }
 bindMedia('f1',1);bindMedia('f2',2);bindMedia('f3',3);bindMedia('f4',4);bindMedia('f5',5);bindMedia('f6',6);
+document.getElementById('playBtn').onclick=function(e){
+isPlaying=!isPlaying;
+e.target.textContent=isPlaying?'⏸ Pauza':'▶ Włącz film';
+e.target.classList.toggle('act',isPlaying);
+document.querySelectorAll('.f video').forEach(function(v){if(isPlaying)v.play();else v.pause();});
+};
 document.getElementById('ci').onclick=function(){
 for(let j=1;j<=6;j++)mediaMap.delete(actCube+'_'+j);
 updCubeSel();draw();
@@ -178,9 +187,11 @@ const f=document.createElement('div');f.className='f f'+j;
 const m=mediaMap.get(i+'_'+j);
 if(m){
 if(m.vid){
-const v=document.createElement('video');v.src=m.url;v.autoplay=true;v.loop=true;v.muted=true;v.playsInline=true;f.appendChild(v);
+const v=document.createElement('video');v.src=m.url;v.loop=true;v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');
+f.appendChild(v);
+if(isPlaying)v.play().catch(function(){});
 }else{
-f.style.backgroundImage='linear-gradient(rgba(0,0,0,0.2),rgba(0,0,0,0.2)),url('+m.url+')';
+const im=document.createElement('img');im.src=m.url;f.appendChild(im);
 }
 }
 c.appendChild(f);
