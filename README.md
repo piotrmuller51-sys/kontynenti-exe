@@ -14,7 +14,10 @@ Otwórz aplikację bezpośrednio w przeglądarce:
 2. Wybierz **Download ZIP**.
 3. Rozpakuj pobrane archiwum.
 4. Otwórz plik `index.html` w dowolnej przeglądarce (lub uruchom `kontynenty_win.py` za pomocą Pythona).
-
+ 
 ### Na telefonie:
-1. Kliknij wybrany plik na liście powyżej (np. `index.html` lub `kontynenty_win.py`).
-2. W prawym górnym rogu kliknij **trzy kropki** i wybierz **Download** / **Pobierz**.
+1. Pobierz gotową paczkę ze wszystkimi plikami bezpośrednio stąd:
+   👉 https://github.com/piotrmuller51-sys/kontynenti-exe/archive/refs/heads/main.zip
+2. Rozpakuj pobrany plik ZIP w aplikacji **Pliki** na telefonie.
+
+
