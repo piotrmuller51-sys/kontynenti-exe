@@ -4,7 +4,8 @@ Interaktywna aplikacja 3D w przeglądarce do personalizacji kostek (kolory rogó
 
 ## 🌐 Uruchom online (bez pobierania)
 Otwórz aplikację bezpośrednio w przeglądarce:
-👉 https:// + piotrmuller51-sys + .github.io/ + kontynenti-exe/
+👉 https://piotrmuller51-sys.github.io/kontynenti-exe/
+
 
 ## 📥 Jak pobrać program na swoje urządzenie
 
